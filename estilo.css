@@ -52,7 +52,7 @@ dialog figure{height:100%}dialog img{object-position:50% 20%}
 /* Portada */
 .portada{position:relative;height:100svh;min-height:600px;max-height:1200px;overflow:hidden;background:radial-gradient(62% 80% at 60% 40%,#5c5b59 0,#2c2b2a 50%,var(--noche) 100%)}
 .portada h1{font-size:min(20vw,38svh);line-height:.78;text-transform:uppercase}
-@media(min-width:901px) and (min-height:1000px){.portada h1{font-size:min(20vw,33svh)}}
+@media(min-width:901px){.portada h1{font-size:min(20vw,32svh)}}
 .portada h1 span{position:absolute;white-space:nowrap}
 .jorge{left:calc(var(--m) - .05em);top:clamp(104px,15svh,150px);z-index:1;color:var(--piedra)}
 .mujica{right:var(--m);bottom:clamp(24px,3.6svh,44px);z-index:3}
