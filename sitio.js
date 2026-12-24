@@ -65,14 +65,6 @@
     estado();
   }
 
-  // WhatsApp fijo: aparece al pasar la portada y se retira en el contacto
-  const fijo = $('.wa-fijo'), vistos = new Set();
-  const mirar = new IntersectionObserver((es) => {
-    es.forEach((e) => (e.isIntersecting ? vistos.add(e.target) : vistos.delete(e.target)));
-    fijo.classList.toggle('visible', !vistos.size);
-  });
-  [$('.portada'), $('.contacto'), $('body>footer')].forEach((s) => mirar.observe(s));
-
   // Formulario: arma el mensaje y lo abre en WhatsApp. No guarda ni envía datos a otro lado.
   const f = $('form'), aviso = $('#estado');
   const error = (campo, texto) => {
