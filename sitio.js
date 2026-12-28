@@ -29,24 +29,24 @@
     p.addEventListener('pointerleave', () => clearTimeout(espera));
   });
 
-  // Procedimientos: el índice cambia el esquema visible
-  const fichas = $$('.ficha'), botones = $$('.indice button');
-  const ver = (id, mover) => {
+  // Procedimientos: cada tarjeta despliega su ficha debajo de la grilla; una sola abierta por vez
+  const fichas = $$('.ficha'), tarjetas = $$('[data-ficha]');
+  const abrirFicha = (id, { alternar = false, mover = false } = {}) => {
     const ficha = document.getElementById(id);
     if (!ficha) return;
-    fichas.forEach((x) => x.classList.remove('activa', 'traza'));
-    void ficha.offsetWidth;
-    ficha.classList.add('activa', 'traza');
-    botones.forEach((b) => {
-      const si = b.dataset.ficha === id;
-      b.setAttribute('aria-pressed', si);
-      if (si && !grande.matches) b.parentElement.parentElement.scrollTo({ left: b.offsetLeft - 20, behavior: 'smooth' });
-    });
-    if (mover) $('.explora').scrollIntoView();
+    const estaba = !ficha.hidden;
+    fichas.forEach((x) => { x.hidden = true; });
+    tarjetas.forEach((b) => b.setAttribute('aria-expanded', 'false'));
+    if (estaba && alternar) return;
+    ficha.hidden = false;
+    document.querySelector(`[data-ficha="${id}"]`)?.setAttribute('aria-expanded', 'true');
+    if (mover || alternar) ficha.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth', block: 'start' });
   };
-  botones.forEach((b) => b.addEventListener('click', () => ver(b.dataset.ficha)));
-  $$('.detalle li a').forEach((a) => a.addEventListener('click', (e) => { e.preventDefault(); ver(a.hash.slice(1), true); }));
-  if (fichas.length && /^#esquema-/.test(location.hash)) ver(location.hash.slice(1), true);
+  tarjetas.forEach((b) => b.addEventListener('click', () => abrirFicha(b.dataset.ficha, { alternar: true })));
+  $$('.detalle li a').forEach((a) => a.addEventListener('click', (e) => { e.preventDefault(); abrirFicha(a.hash.slice(1), { mover: true }); }));
+  const desdeHash = () => { if (/^#ficha-/.test(location.hash)) abrirFicha(location.hash.slice(1), { mover: true }); };
+  addEventListener('hashchange', desdeHash);
+  desdeHash();
 
   // Galería
   const tira = $('.tira');
