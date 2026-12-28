@@ -27,6 +27,8 @@ figure{overflow:hidden;background:var(--carbon)}
 
 /* Encabezado: transparente en la portada; después vuelve, con fondo, al subir */
 .cabeza{position:fixed;inset:0 0 auto;z-index:20;display:flex;align-items:center;justify-content:space-between;height:84px;padding:0 var(--m);transition:translate .4s,background .3s}
+/* El nombre chico aparece recién cuando el grande ya no está a la vista */
+.firma{transition:opacity .3s,visibility .3s}.cabeza:not(.fondo) .firma{opacity:0;visibility:hidden}
 .cabeza.fondo{background:var(--noche);height:72px}
 .cabeza.arriba{translate:0 -100%}
 .cabeza:focus-within{translate:0 0}
@@ -50,27 +52,15 @@ dialog::backdrop{background:transparent}
 dialog figure{height:100%}dialog img{object-position:50% 20%}
 
 /* Portada */
-.portada{position:relative;height:100svh;min-height:600px;max-height:1200px;overflow:hidden;background:radial-gradient(62% 80% at 60% 40%,#5c5b59 0,#2c2b2a 50%,var(--noche) 100%)}
-.portada h1{font-size:min(20vw,38svh);line-height:.78;text-transform:uppercase}
-@media(min-width:901px){.portada h1{font-size:min(20vw,32svh)}}
-.portada h1 span{position:absolute;white-space:nowrap}
-.jorge{left:calc(var(--m) - .05em);top:clamp(104px,15svh,150px);z-index:1;color:var(--piedra)}
-.mujica{right:var(--m);bottom:clamp(24px,3.6svh,44px);z-index:3}
-.portada picture{position:absolute;z-index:2;left:58%;top:clamp(56px,7.4svh,80px);height:min(104%,96vw);aspect-ratio:1397/2163;translate:-50% 0}
-.portada img{object-fit:contain;object-position:50% 0}
-.portada h1,.portada h1 *{pointer-events:none}
-.portada::after{content:'';position:absolute;inset:auto 0 0;height:42%;z-index:2;background:linear-gradient(transparent,rgb(15 14 13/.8) 78%,var(--noche))}
-.presenta{position:absolute;z-index:4;left:var(--m);bottom:clamp(28px,4.2svh,50px);max-width:270px}
-.presenta p{line-height:1.45}
-.presenta p+p{color:var(--piedra);margin-top:4px}
-.presenta .boton{margin-top:24px}
+.portada{position:relative;min-height:max(100svh,600px);overflow:hidden;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:auto 1fr;column-gap:clamp(32px,4vw,80px);padding:clamp(92px,11svh,112px) var(--m) 0;background:radial-gradient(48% 70% at 74% 62%,#5c5b59 0,#2c2b2a 50%,var(--noche) 100%)}
+/* El nombre ocupa el ancho en una sola línea */
+.portada h1{grid-column:1/-1;font-size:calc((100vw - 2*var(--m))/6.3);line-height:.86;text-transform:uppercase;white-space:nowrap;display:flex;justify-content:space-between}
+.jorge{color:var(--piedra)}
+.portada .texto{position:relative;z-index:3;align-self:center;padding:clamp(28px,4svh,52px) 0 clamp(40px,6svh,72px);scroll-margin-top:100svh}.portada .texto p{max-width:64ch}
+.portada picture{position:relative;z-index:1;min-height:clamp(440px,60svh,820px);margin-top:clamp(12px,2svh,28px)}
+.portada img{position:absolute;top:0;left:50%;width:auto;max-width:none;height:128%;translate:-50% 0;object-fit:contain}
+.portada::after{content:'';position:absolute;inset:auto 0 0;height:24%;z-index:2;background:linear-gradient(transparent,var(--noche));pointer-events:none}
 
-/* El doctor */
-.doctor{position:relative;display:grid;grid-template-rows:auto 1fr;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:24px;padding:clamp(40px,4vw,64px) 0 var(--aire) var(--m)}
-.doctor figure{grid-area:1/5/3/13;height:100%;min-height:clamp(480px,52vw,860px)}
-.doctor figure img{object-position:40% 40%}
-.doctor h2{grid-area:1/1/2/5;align-self:start;padding-right:24px;font-size:clamp(2.5rem,4.4vw,5.6rem);line-height:1.06}
-.doctor .texto{grid-area:2/1/3/5;align-self:start;padding:clamp(28px,3vw,52px) clamp(24px,3vw,56px) 0 0}
 .texto p{max-width:54ch}.texto p,.datos p{text-align:justify;text-wrap:pretty;hyphens:auto;-webkit-hyphens:auto;hyphenate-limit-chars:7 3 3}.texto p+p{margin-top:1.1em}
 
 /* Trayectoria */
@@ -211,7 +201,7 @@ body>footer>div+div{padding-left:clamp(0px,3vw,50px);max-width:66ch}
   @keyframes trazar{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
   @keyframes asoma{from{opacity:0}}
   @supports(animation-timeline:view()){
-    .doctor img,.sedes img{animation:mirada linear both;animation-timeline:view()}
+    .sedes img{animation:mirada linear both;animation-timeline:view()}
     @keyframes mirada{from{scale:1.16}to{scale:1}}
   }
 }
@@ -219,20 +209,13 @@ body>footer>div+div{padding-left:clamp(0px,3vw,50px);max-width:66ch}
 
 @media(max-width:900px){
   .cabeza{height:68px}.firma{font-size:1.3rem;white-space:nowrap}.cabeza div{gap:16px}.cabeza button::after{width:22px}
-  .portada{height:auto;min-height:0;max-height:none;aspect-ratio:auto;height:max(100svh,600px)}
-  .portada h1{font-size:min(27vw,22svh)}
-  .jorge{top:84px}
-  .portada picture{left:50%;top:calc(84px + min(10vw,8svh));height:min(138vw,74svh)}
-  .portada::after{height:46%;background:linear-gradient(transparent,rgb(15 14 13/.95) 66%,var(--noche))}
-  .mujica{right:auto;left:calc(var(--m) - .03em);bottom:212px}
-  .presenta{right:var(--m);max-width:none;bottom:26px}
-  .presenta .boton{width:100%;margin-top:18px}
+  .portada{display:flex;flex-direction:column;min-height:0;padding:84px 0 0;background:radial-gradient(90% 290px at 50% 410px,#5c5b59 0,#2c2b2a 55%,var(--noche) 100%)}
+  .portada h1{order:1;display:block;padding:0 var(--m);font-size:calc((100vw - 2*var(--m))/3.3);line-height:.8}.portada h1 span{display:block}
+  .portada picture{order:2;overflow:hidden;width:100%;height:112vw;max-height:640px;min-height:0;margin-top:18px}
+  .portada .texto{order:3;padding:18px var(--m) var(--aire);scroll-margin-top:88px}
+  .portada::after{display:none}.portada picture::after{content:'';position:absolute;inset:auto 0 0;height:34%;background:linear-gradient(transparent,var(--noche))}
   dialog[open]{grid-template-columns:minmax(0,1fr)}dialog figure{display:none}
   .menu-t li a{font-size:clamp(2.3rem,12vw,4rem)}
-  .doctor{display:flex;flex-direction:column;padding:0 0 var(--aire)}
-  .doctor figure{height:104vw;min-height:0}.doctor figure img{object-position:34% 50%}
-  .doctor h2{margin:30px var(--m) 0;padding:0;font-size:clamp(2.8rem,13vw,5rem)}
-  .doctor .texto{padding:24px var(--m) 0;align-self:auto}
   .contacto,.titular,body>footer{grid-template-columns:minmax(0,1fr)}
   .contacto figure{position:static;height:92vw}
   .sedes figure{height:104vw}.sedes figure img{object-position:66% 50%}.sedes h2{color:inherit;font-size:clamp(2.6rem,12vw,5rem);margin-top:0;padding-top:44px;max-width:none}.sedes figure::after{display:none}.dirs{margin-top:36px}
