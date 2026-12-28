@@ -110,7 +110,6 @@ dialog::backdrop{background:transparent}
 .ficha{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);align-items:start;scroll-margin-top:88px;gap:28px clamp(32px,5vw,96px);margin-top:clamp(44px,5vw,80px);padding-top:32px;border-top:1px solid #b9ad9c}
 .ficha[hidden]{display:none}
 .ficha-cabeza h3{font-size:clamp(2.3rem,3.8vw,3.8rem);line-height:1.02}
-.ficha-cabeza .enlace{margin-top:16px}
 .datos details{border-bottom:1px solid #b9ad9c}
 .datos summary{display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:52px;padding:10px 0;font-weight:600;cursor:pointer;list-style:none}
 .datos summary::-webkit-details-marker{display:none}
@@ -177,6 +176,11 @@ input[type=radio]{appearance:none;width:20px;height:20px;margin:0;border:1px sol
 input[type=radio]:checked{background:radial-gradient(var(--claro) 0 5px,transparent 5.6px)}
 .error{font-weight:500;margin-top:6px}.error:empty,#estado:empty{display:none}
 form .boton{width:100%;justify-content:center;text-align:center}
+
+/* Botón flotante: aparece después de la portada y se esconde sobre los mapas, el formulario y el pie */
+.flotante{position:fixed;z-index:15;right:clamp(16px,2vw,32px);bottom:clamp(16px,2vw,32px);display:inline-flex;align-items:center;min-height:48px;padding:0 22px;background:var(--noche);color:var(--claro);border:1px solid var(--piedra);font-size:1rem;font-weight:500;text-decoration:none;transition:opacity .3s,translate .3s,visibility .3s,background .25s,color .25s}
+.flotante:hover{background:var(--claro);color:var(--noche)}
+.js .flotante:not(.ver):not(:focus-visible){opacity:0;visibility:hidden;translate:0 12px}
 
 /* Pie */
 body>footer{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);border-top:1px solid #38332d;padding:40px var(--m) 48px;color:var(--piedra);font-size:1rem;gap:20px}

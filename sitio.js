@@ -7,11 +7,17 @@
   menu.addEventListener('click', (e) => e.target.closest('a,button') && menu.close());
 
   // Encabezado: se esconde al bajar y vuelve al subir
-  const cabeza = $('.cabeza');
+  const cabeza = $('.cabeza'), flotante = $('.flotante'), portada = $('.portada'), sedes = $('.sedes');
+  const angosta = matchMedia('(max-width:900px)');
   let antes = 0;
   addEventListener('scroll', () => {
     const y = scrollY, pasada = y > innerHeight * 0.75;
     cabeza.classList.toggle('fondo', pasada);
+    // En el celular el botón se esconde al bajar, para no tapar la lectura, y vuelve al subir
+    const libre = pasada && portada.getBoundingClientRect().bottom < innerHeight * 0.3 && sedes.getBoundingClientRect().top > innerHeight;
+    if (!libre) flotante.classList.remove('ver');
+    else if (!angosta.matches || y < antes - 6) flotante.classList.add('ver');
+    else if (y > antes + 6) flotante.classList.remove('ver');
     if (Math.abs(y - antes) > 6 || !pasada) { cabeza.classList.toggle('arriba', y > 120 && y > antes); antes = y; }
   }, { passive: true });
 
