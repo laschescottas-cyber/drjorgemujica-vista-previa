@@ -146,15 +146,13 @@ dialog figure{height:100%}dialog img{object-position:50% 20%}
 
 /* Galería */
 .galeria{padding:var(--aire) 0}
-.tira{display:flex;align-items:center;gap:clamp(16px,3.4vw,56px);overflow-x:auto;padding:4px var(--m) 24px;scroll-snap-type:x proximity;scroll-padding-left:var(--m);scrollbar-width:none}
-.tira::-webkit-scrollbar{display:none}
-.tira figure{flex:none;scroll-snap-align:start;height:clamp(400px,46vw,700px)}
-.tira figure.apaisada{height:clamp(260px,29vw,450px)}
-.tira .apaisada:nth-child(4n+3){align-self:flex-end}.tira .apaisada:nth-child(4n+6){align-self:flex-start}
-.barra{display:flex;justify-content:space-between;align-items:center;gap:20px;padding:12px var(--m) 0}
-.barra div{display:flex;gap:26px}
-.barra button{min-height:44px;font-weight:500}.barra button:hover{text-decoration:underline;text-underline-offset:.3em}
-.barra button:disabled{color:var(--humo);cursor:default;text-decoration:none}
+.casos{display:grid;gap:clamp(64px,8vw,130px);padding:0 var(--m)}
+.caso h3{font-size:clamp(2rem,3.4vw,3.4rem);line-height:1.05;margin-bottom:clamp(20px,2vw,32px)}
+.par{display:grid;grid-template-columns:repeat(auto-fit,minmax(0,1fr));grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:clamp(12px,1.4vw,24px)}
+.par figure{overflow:visible;background:none}
+.par img{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover}
+.alto .par{max-width:1100px}.alto img{aspect-ratio:4/5}.ancho img{aspect-ratio:35/18}
+.par figcaption{margin-top:12px;color:#d3cabd}
 
 /* Consultorios */
 .sedes{position:relative}
@@ -254,7 +252,7 @@ body>footer>div+div{padding-left:clamp(0px,3vw,50px);max-width:66ch}
   .cat-cabeza figure{height:70vw;max-height:420px}
   .tarjetas{grid-template-columns:repeat(2,minmax(0,1fr));gap:30px 16px}
   .tarjetas .nombre{font-size:1.4rem}
-  .tira figure{height:112vw;max-height:560px}.tira figure.apaisada{height:62vw}
+  .par{grid-template-columns:minmax(0,1fr);grid-auto-flow:row;gap:26px}.alto .par{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
   .atencion{grid-template-columns:minmax(0,1fr)}
   .contacto>div{padding-top:48px}
   form>.medio{grid-column:1/-1}form .boton{width:100%}

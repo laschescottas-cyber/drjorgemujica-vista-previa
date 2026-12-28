@@ -48,23 +48,6 @@
   addEventListener('hashchange', desdeHash);
   desdeHash();
 
-  // Galería
-  const tira = $('.tira');
-  if (tira) {
-    const [ant, sig] = $$('.barra button');
-    const mover = (d) => tira.scrollBy({ left: d * tira.clientWidth * 0.6, behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth' });
-    const estado = () => {
-      ant.disabled = tira.scrollLeft < 8;
-      sig.disabled = tira.scrollLeft > tira.scrollWidth - tira.clientWidth - 8;
-    };
-    ant.addEventListener('click', () => mover(-1));
-    sig.addEventListener('click', () => mover(1));
-    tira.addEventListener('scroll', estado, { passive: true });
-    addEventListener('resize', estado);
-    addEventListener('load', estado);
-    estado();
-  }
-
   // Formulario: arma el mensaje y lo abre en WhatsApp. No guarda ni envía datos a otro lado.
   const f = $('form'), aviso = $('#estado');
   const error = (campo, texto) => {
