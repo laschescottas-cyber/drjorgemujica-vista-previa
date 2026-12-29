@@ -150,6 +150,12 @@ dialog::backdrop{background:transparent}
 .mapa{display:block;width:100%;height:clamp(300px,28vw,460px);margin:26px 0 14px;border:0;background:#ddd4c5;filter:grayscale(1) sepia(.22) contrast(.94)}
 .dirs h3{font:500 1.0625rem/1.5 Hanken,sans-serif}
 .dirs .calle{font:400 clamp(2.3rem,4.5vw,4.6rem)/1.05 var(--titulo);margin:8px 0 10px}
+/* Con un solo consultorio: dirección a la izquierda, mapa a la derecha */
+@media(min-width:901px){
+  .una{display:block}.una>div{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);grid-template-rows:auto auto 1fr;column-gap:clamp(32px,5vw,100px)}
+  .una .mapa{grid-area:1/2/4/3;margin:0;height:clamp(340px,30vw,520px)}
+  .una .calle{margin-top:0}.una .enlace{justify-self:start;align-self:start;margin-top:22px}
+}
 .atencion{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px clamp(24px,4vw,64px);margin-top:clamp(44px,5.5vw,88px);padding-top:26px;border-top:1px solid #b9ad9c}
 .atencion dt{font-weight:600}.atencion dd{color:#544c42}
 
