@@ -51,14 +51,17 @@ dialog::backdrop{background:transparent}
 .menu-t footer{display:flex;flex-wrap:wrap;gap:4px 40px}
 
 /* Portada */
-.portada{position:relative;min-height:max(100svh,600px);overflow:hidden;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:auto 1fr;column-gap:clamp(32px,4vw,80px);padding:clamp(92px,11svh,112px) var(--m) 0;background:radial-gradient(48% 70% at 74% 62%,#5c5b59 0,#2c2b2a 50%,var(--noche) 100%)}
-/* El nombre ocupa el ancho en una sola línea */
-.portada h1{grid-column:1/-1;font-size:calc((100vw - 2*var(--m))/6.3);line-height:.86;text-transform:uppercase;white-space:nowrap;display:flex;justify-content:space-between}
-.jorge{color:var(--piedra)}
-.portada .texto{position:relative;z-index:3;align-self:center;padding:clamp(28px,4svh,52px) 0 clamp(40px,6svh,72px);scroll-margin-top:100svh}.portada .texto p{max-width:64ch}.portada .texto p:last-child{text-align:left}
-.portada picture{position:relative;z-index:1;min-height:clamp(440px,60svh,820px);margin-top:clamp(12px,2svh,28px)}
-.portada img{position:absolute;top:0;left:50%;width:auto;max-width:none;height:128%;translate:-50% 0;object-fit:contain}
-.portada::after{content:'';position:absolute;inset:auto 0 0;height:24%;z-index:2;background:linear-gradient(transparent,var(--noche));pointer-events:none}
+.portada{--alto:max(100svh,600px);position:relative;min-height:var(--alto);overflow:hidden;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:auto 1fr;column-gap:clamp(32px,4vw,80px);padding:clamp(92px,11svh,112px) var(--m) 0;background:radial-gradient(48% 70% at 74% 46%,#5c5b59 0,#2c2b2a 50%,var(--noche) 100%)}
+/* JORGE arriba a la izquierda, MUJICA abajo a la derecha sobre la foto; el texto queda debajo de JORGE */
+.portada h1{display:contents;font-size:calc((100vw - 2*var(--m))/6.3);line-height:.86;text-transform:uppercase;white-space:nowrap}
+.portada h1 .oculto{position:absolute}
+.jorge{grid-area:1/1/2/3;justify-self:start;position:relative;z-index:1;color:var(--piedra)}
+.mujica{position:absolute;z-index:3;right:var(--m);top:calc(var(--alto) - .86em - clamp(20px,3svh,36px));pointer-events:none}
+.portada .texto{grid-area:2/1;position:relative;z-index:3;align-self:center;padding:clamp(24px,3.4svh,44px) 20px clamp(32px,4.4svh,52px) 0;scroll-margin-top:100svh}
+.portada picture{position:absolute;z-index:1;right:var(--m);--foto:min(var(--alto) - 80px,62vw);top:calc(var(--alto) - var(--foto));width:calc(50% - var(--m) - 20px);height:var(--foto)}
+.portada img{position:absolute;top:0;left:50%;width:auto;max-width:none;height:122%;translate:-50% 0;object-fit:contain}
+.portada::after{content:'';position:absolute;inset:calc(var(--alto)*.6) 0 0;z-index:2;background:linear-gradient(transparent,rgb(15 14 13/.8) calc(var(--alto)*.31),var(--noche) calc(var(--alto)*.4));pointer-events:none}
+.portada .texto p{max-width:64ch}.portada .texto p:last-child{text-align:left}
 
 .texto p{max-width:54ch}.texto p,.datos p{text-align:justify;text-wrap:pretty;hyphens:auto;-webkit-hyphens:auto;hyphenate-limit-chars:7 3 3}.texto p+p{margin-top:1.1em}
 
@@ -205,9 +208,11 @@ body>footer>div+div{padding-left:clamp(0px,3vw,50px);max-width:66ch}
 @media(max-width:900px){
   .cabeza{height:68px}.firma{font-size:1.3rem;white-space:nowrap}.cabeza div{gap:16px}.cabeza button::after{width:22px}
   .portada{display:flex;flex-direction:column;min-height:0;padding:84px 0 0;background:radial-gradient(90% 290px at 50% 410px,#5c5b59 0,#2c2b2a 55%,var(--noche) 100%)}
-  .portada h1{order:1;display:block;padding:0 var(--m);font-size:calc((100vw - 2*var(--m))/3.3);line-height:.8}.portada h1 span{display:block}
-  .portada picture{order:2;overflow:hidden;width:100%;height:112vw;max-height:640px;min-height:0;margin-top:18px}
-  .portada .texto{order:3;padding:18px var(--m) var(--aire);scroll-margin-top:88px}
+  .portada h1{font-size:calc((100vw - 2*var(--m))/3.85);line-height:.8}
+  .jorge,.mujica{display:block;padding:0 var(--m)}.jorge{order:1}
+  .mujica{order:3;text-align:right;position:relative;right:auto;top:auto;margin-top:-.62em}
+  .portada picture{order:2;position:relative;right:auto;top:auto;overflow:hidden;width:100%;height:112vw;max-height:640px;min-height:0;margin-top:18px}
+  .portada .texto{order:4;padding:34px var(--m) var(--aire);scroll-margin-top:88px}
   .portada::after{display:none}.portada picture::after{content:'';position:absolute;inset:auto 0 0;height:34%;background:linear-gradient(transparent,var(--noche))}
   .menu-t li a{font-size:clamp(2.3rem,12vw,4rem)}
   .contacto,.titular,body>footer{grid-template-columns:minmax(0,1fr)}
