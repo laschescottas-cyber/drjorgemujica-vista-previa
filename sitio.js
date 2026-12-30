@@ -47,49 +47,47 @@
   const cats = $$('.indice li');
   cats.forEach((li) => ['pointerenter', 'focusin'].forEach((t) => li.addEventListener(t, () => cats.forEach((x) => x.classList.toggle('activa', x === li)))));
 
-  if (!matchMedia('(prefers-reduced-motion:reduce)').matches) {
-    // Aparición al bajar: solo se ocultan los bloques que todavía no se ven, y las clases se sacan al terminar
-    const grupo = 'h2,h3,p,li,dl>div,figure,form,iframe,.enlace,.boton,.caso';
-    const bloques = $$('main :is(' + grupo + ')').filter((e) => !e.closest('.portada,.apertura,.claves,.titulo-p,.contacto,.ficha-dr')
-      && !e.parentElement.closest('li,dl>div,.caso,figure') && e.getBoundingClientRect().top > innerHeight * 0.92);
-    const ojo = new IntersectionObserver((vistos) => {
-      const orden = new Map();
-      vistos.forEach(({ isIntersecting, boundingClientRect: { top }, target: e }) => {
-        if (!isIntersecting && top > 0) return;
-        const n = orden.get(e.parentElement) ?? 0;
-        orden.set(e.parentElement, n + 1);
-        e.style.setProperty('--t', `${Math.min(n * 0.09, 0.6)}s`);
-        e.classList.add('visto');
-        ojo.unobserve(e);
-        setTimeout(() => { e.classList.remove('anima', 'visto', 'quieto'); e.style.removeProperty('--t'); }, 2300);
-      });
-    }, { rootMargin: '0px 0px -7% 0px' });
-    bloques.forEach((e) => { e.classList.add('anima'); if (e.closest('.indice ul')) e.classList.add('quieto'); ojo.observe(e); });
+  // Aparición al bajar: solo se ocultan los bloques que todavía no se ven, y las clases se sacan al terminar
+  const grupo = 'h2,h3,p,li,dl>div,figure,form,iframe,.enlace,.boton,.caso';
+  const bloques = $$('main :is(' + grupo + ')').filter((e) => !e.closest('.portada,.apertura,.claves,.titulo-p,.contacto,.ficha-dr')
+    && !e.parentElement.closest('li,dl>div,.caso,figure') && e.getBoundingClientRect().top > innerHeight * 0.92);
+  const ojo = new IntersectionObserver((vistos) => {
+    const orden = new Map();
+    vistos.forEach(({ isIntersecting, boundingClientRect: { top }, target: e }) => {
+      if (!isIntersecting && top > 0) return;
+      const n = orden.get(e.parentElement) ?? 0;
+      orden.set(e.parentElement, n + 1);
+      e.style.setProperty('--t', `${Math.min(n * 0.11, 0.7)}s`);
+      e.classList.add('visto');
+      ojo.unobserve(e);
+      setTimeout(() => { e.classList.remove('anima', 'visto', 'quieto'); e.style.removeProperty('--t'); }, 2700);
+    });
+  }, { rootMargin: '0px 0px -7% 0px' });
+  bloques.forEach((e) => { e.classList.add('anima'); if (e.closest('.indice ul')) e.classList.add('quieto'); ojo.observe(e); });
 
-    // Fotos que acompañan al cursor y luz suave en el cierre
-    if (matchMedia('(hover:hover) and (pointer:fine)').matches) {
-      const seguir = (zona, mover, salir) => {
-        let pedido = 0;
-        zona.addEventListener('pointermove', (e) => {
-          cancelAnimationFrame(pedido);
-          pedido = requestAnimationFrame(() => {
-            const r = zona.getBoundingClientRect();
-            mover((e.clientX - r.left) / r.width, (e.clientY - r.top) / r.height);
-          });
-        }, { passive: true });
-        zona.addEventListener('pointerleave', () => { cancelAnimationFrame(pedido); salir(); });
-      };
-      const derivar = (zona, foto, px) => {
-        if (!zona || !foto) return;
-        foto.classList.add('deriva');
-        const poner = (x, y) => { foto.style.setProperty('--dx', `${x}px`); foto.style.setProperty('--dy', `${y}px`); };
-        seguir(zona, (x, y) => poner(((0.5 - x) * px).toFixed(1), ((0.5 - y) * px).toFixed(1)), () => poner(0, 0));
-      };
-      derivar($('.portada'), $('.portada picture'), 18);
-      derivar($('.ficha-dr'), $('.ficha-dr figure'), 14);
-      $$('.apertura>figure,.cat>figure,.reconstructiva>figure').forEach((f) => derivar(f, f, 14));
-      if (cierre) seguir(cierre, (x, y) => { cierre.style.setProperty('--gx', `${x * 100}%`); cierre.style.setProperty('--gy', `${y * 100}%`); }, () => { cierre.style.removeProperty('--gx'); cierre.style.removeProperty('--gy'); });
-    }
+  // Fotos que acompañan al cursor y luz suave en el cierre
+  if (matchMedia('(hover:hover) and (pointer:fine)').matches) {
+    const seguir = (zona, mover, salir) => {
+      let pedido = 0;
+      zona.addEventListener('pointermove', (e) => {
+        cancelAnimationFrame(pedido);
+        pedido = requestAnimationFrame(() => {
+          const r = zona.getBoundingClientRect();
+          mover((e.clientX - r.left) / r.width, (e.clientY - r.top) / r.height);
+        });
+      }, { passive: true });
+      zona.addEventListener('pointerleave', () => { cancelAnimationFrame(pedido); salir(); });
+    };
+    const derivar = (zona, foto, px) => {
+      if (!zona || !foto) return;
+      foto.classList.add('deriva');
+      const poner = (x, y) => { foto.style.setProperty('--dx', `${x}px`); foto.style.setProperty('--dy', `${y}px`); };
+      seguir(zona, (x, y) => poner(((0.5 - x) * px).toFixed(1), ((0.5 - y) * px).toFixed(1)), () => poner(0, 0));
+    };
+    derivar($('.portada'), $('.portada picture'), 36);
+    derivar($('.ficha-dr'), $('.ficha-dr figure'), 30);
+    $$('.apertura>figure,.cat>figure,.reconstructiva>figure').forEach((f) => derivar(f, f, 32));
+    if (cierre) seguir(cierre, (x, y) => { cierre.style.setProperty('--gx', `${x * 100}%`); cierre.style.setProperty('--gy', `${y * 100}%`); }, () => { cierre.style.removeProperty('--gx'); cierre.style.removeProperty('--gy'); });
   }
 
   // Formulario: arma el mensaje y lo abre en WhatsApp. No guarda ni envía datos a otro lado.
