@@ -30,8 +30,8 @@ figure{overflow:hidden;background:var(--carbon)}
 .oculto{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 .saltar{position:fixed;left:16px;top:-90px;z-index:60;background:var(--claro);color:var(--noche);padding:12px 18px}.saltar:focus{top:12px}
 .clara{background:var(--hueso);color:var(--carbon)}
-.texto p,.lectura p,.lectura dd,.cierre p,.trayecto p{text-align:justify;text-wrap:pretty;hyphens:auto;-webkit-hyphens:auto;hyphenate-limit-chars:7 3 3}
-.texto p+p{margin-top:1.1em}
+.texto p,.lectura p,.lectura dd,.cierre p,.trayecto p{text-align:justify;hyphens:auto;-webkit-hyphens:auto;hyphenate-limit-chars:7 3 3}
+.texto p+p,.lectura p+p,.trayecto p+p{margin-top:1em}
 .boton{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:12px 32px;background:var(--piel);color:var(--noche);border:1px solid var(--piel);font-weight:500;text-decoration:none;transition:background .35s,color .35s,border-color .35s}
 .boton:hover{background:var(--claro);border-color:var(--claro)}
 .boton.linea{background:transparent;color:var(--claro);border-color:rgb(241 236 227/.42)}
@@ -139,7 +139,8 @@ dialog::backdrop{background:transparent}
 
 /* Índice de procedimientos y galería */
 .titulo-p{padding:calc(var(--alto-c) + clamp(56px,7vw,120px)) var(--m) clamp(48px,5vw,84px)}
-.titulo-p p{margin-top:26px;max-width:58ch;font-size:1.1875rem;color:#ddd5c9}
+.titulo-p p+p{margin-top:14px}.titulo-p h1+p{margin-top:26px}
+.titulo-p p{max-width:58ch;font-size:1.1875rem;color:#ddd5c9}
 .titulo-p ul{display:flex;flex-wrap:wrap;gap:4px 30px;margin-top:34px}.titulo-p li a{display:flex;align-items:center;min-height:44px}
 .cat{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(32px,6vw,110px);align-items:start;padding:clamp(64px,7.5vw,128px) var(--m)}
 .cat+.cat{padding-top:0}
