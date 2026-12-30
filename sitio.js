@@ -28,12 +28,13 @@
   document.addEventListener('click', (e) => { if (!mega.hidden && !cabeza.contains(e.target)) abrir(false); });
   cabeza.addEventListener('focusout', (e) => { if (!mega.hidden && e.relatedTarget && !cabeza.contains(e.relatedTarget)) abrir(false); });
 
-  // Encabezado con fondo al bajar. En el celular se esconde al bajar y vuelve al subir, junto con el botón de consulta.
-  const flotante = $('.flotante'), cierre = $('.cierre');
+  // Encabezado con fondo desde el primer píxel; en el inicio, el nombre chico aparece cuando el grande ya no se ve. En el celular se esconde al bajar y vuelve al subir, junto con el botón de consulta.
+  const flotante = $('.flotante'), cierre = $('.cierre'), nombre = $('.portada h1');
   let antes = scrollY;
   const mirar = () => {
     const y = scrollY, d = y - antes;
-    cabeza.classList.toggle('fondo', y > innerHeight * 0.55);
+    cabeza.classList.toggle('fondo', y > 0);
+    if (nombre) cabeza.classList.toggle('con-firma', nombre.getBoundingClientRect().bottom < cabeza.offsetHeight);
     if (angosta.matches && Math.abs(d) > 6) {
       cabeza.classList.toggle('arriba', y > 120 && d > 0);
       flotante?.classList.toggle('ver', d < 0 && y > innerHeight * 0.8 && cierre.getBoundingClientRect().top > innerHeight);
